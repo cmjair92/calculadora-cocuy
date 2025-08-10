@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Servicios - El Cocuy</title>
+<style>
+    body { font-family: Arial, sans-serif; background-color: #f0f8ff; padding: 20px; color: #333; }
+    h1 { text-align: center; color: #004d73; }
+    .container { max-width: 500px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0px 0px 10px rgba(0,0,0,0.1); }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input, select { width: 100%; padding: 8px; margin-top: 5px; }
+    button { margin-top: 15px; width: 100%; padding: 10px; background: #0077a3; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #005f80; }
+    .result { margin-top: 20px; padding: 10px; background: #e6f7ff; border-radius: 5px; }
+</style>
+</head>
+<body>
+
+<h1>Calculadora de Servicios - Sierra Nevada de El Cocuy</h1>
+<div class="container">
+    <label>Número de personas (máx. 5)</label>
+    <input type="number" id="personas" min="1" max="5" value="1">
+
+    <label>Nacionalidad</label>
+    <select id="nacionalidad">
+        <option value="COL">Colombiano</option>
+        <option value="EXT">Extranjero</option>
+    </select>
+
+    <label>Días de excursión</label>
+    <input type="number" id="dias" min="1" value="1">
+
+    <label>Noches de hotel</label>
+    <input type="number" id="noches" min="0" value="0">
+
+    <label>Comidas por persona</label>
+    <input type="number" id="comidas" min="0" value="0">
+
+    <label>¿Usa transporte?</label>
+    <select id="transporte">
+        <option value="SI">Sí</option>
+        <option value="NO">No</option>
+    </select>
+
+    <label>¿Usa guía?</label>
+    <select id="guia">
+        <option value="SI">Sí</option>
+        <option value="NO">No</option>
+    </select>
+
+    <button onclick="calcular()">Calcular Total</button>
+
+    <div class="result" id="resultado"></div>
+</div>
+
+<script>
+function calcular() {
+    let personas = parseInt(document.getElementById('personas').value);
+    let nacionalidad = document.getElementById('nacionalidad').value;
+    let dias = parseInt(document.getElementById('dias').value);
+    let noches = parseInt(document.getElementById('noches').value);
+    let comidas = parseInt(document.getElementById('comidas').value);
+    let transporte = document.getElementById('transporte').value;
+    let guia = document.getElementById('guia').value;
+
+    // Tarifas fijas
+    const tarifa_guia = 250000;
+    const tarifa_transporte = 250000;
+    const entrada_col = 50000;
+    const entrada_ext = 105000;
+    const seguro_dia = 15000;
+    const hotel_noche = 60000;
+    const alimentacion_comida = 20000;
+
+    // Cálculos
+    let entrada_total = (nacionalidad === "COL" ? entrada_col : entrada_ext) * personas;
+    let seguro_total = seguro_dia * dias * personas;
+    let hotel_total = hotel_noche * noches * personas;
+    let alimentacion_total = alimentacion_comida * comidas * personas;
+    let guia_total = (guia === "SI") ? tarifa_guia * dias : 0;
+    let transporte_total = (transporte === "SI") ? tarifa_transporte * dias : 0;
+
+    let total_final = entrada_total + seguro_total + hotel_total + alimentacion_total + guia_total + transporte_total;
+
+    document.getElementById('resultado').innerHTML = `
+        <strong>Detalle:</strong><br>
+        Entrada al Parque: $${entrada_total.toLocaleString('es-CO')}<br>
+        Seguro: $${seguro_total.toLocaleString('es-CO')}<br>
+        Hotel: $${hotel_total.toLocaleString('es-CO')}<br>
+        Alimentación: $${alimentacion_total.toLocaleString('es-CO')}<br>
+        Guía: $${guia_total.toLocaleString('es-CO')}<br>
+        Transporte: $${transporte_total.toLocaleString('es-CO')}<br><br>
+        <strong>Total: $${total_final.toLocaleString('es-CO')}</strong><br>
+        (Precio por persona: $${(total_final / personas).toLocaleString('es-CO')})
+    `;
+}
+</script>
+
+</body>
+</html>
